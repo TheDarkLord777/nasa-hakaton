@@ -1,97 +1,104 @@
-# NASA TEMPO Air Quality Forecast
+# NASA TEMPO — Havo sifati monitoringi (Air Quality Forecast)
 
-A real-time air quality monitoring application powered by NASA TEMPO satellite data.
+Bu loyiha NASA TEMPO (satelit) ma'lumotlari asosida real vaqtda havo sifati monitoringi, ob-havo integratsiyasi va bashorat/ogohlantirishlarni taqdim etadi. Frontend: React; Backend: Node.js/Express.
 
-## Quick Start
+## Tez boshlash (Quick start)
 
-### Prerequisites
-- Node.js (v16 or higher)
-- npm
+Talablar:
+- Node.js (v16+ tavsiya etiladi)
+- npm yoki yarn
 
-### Installation
+1) Kutubxonalarni o'rnatish (root va client uchun):
 
-1. Install dependencies:
-   ```bash
-   npm install
-   cd client
-   npm install -legacy-peer-deps
-   ```
+PowerShell misol:
 
-2. Set up environment variables:
-   ```bash
+```powershell
+# server (root)
+npm install
 
-
-# Edit .env file with your API keys
-# Add your NASA API key and other required keys
-   ```
-
-3. Start the application:
-
-**Terminal 1 - Backend Server:**
-   ```bash
-npm start
-```
-   
-**Terminal 2 - Frontend Client:**
-```bash
-   cd client
-   npm start
-   ```
-
-### Access the Application
-   - Frontend: http://localhost:3000
-   - Backend API: http://localhost:5000
-
-## Project Structure
-
-```
-├── server.js              # Main backend server
-├── routes/                # API routes
-│   ├── airQuality.js
-│   ├── forecast.js
-│   ├── notifications.js
-│   ├── tempo.js
-│   └── weather.js
-├── services/              # Business logic services
-│   ├── AirQualityService.js
-│   ├── ForecastService.js
-│   ├── NotificationService.js
-│   ├── TempoDataService.js
-│   └── WeatherService.js
-├── client/                # React frontend
-│   ├── src/
-│   │   ├── components/    # React components
-│   │   ├── pages/         # Page components
-│   │   ├── features/      # Redux slices
-│   │   └── store/         # Redux store
-│   └── public/            # Static assets
-└── package.json           # Dependencies
+# frontend
+cd client
+npm install
 ```
 
-## Features
+2) Muhit o'zgaruvchilarini yarating
 
-- Real-time air quality monitoring
-- NASA TEMPO satellite data integration
-- Weather data integration
-- Interactive dashboard
-- Air quality alerts and notifications
-- Forecast predictions
-- Interactive map view
+Repozitoriyning root papkasida `.env` faylini yarating va kerakli kalitlarni qo'ying:
 
-## API Endpoints
-
-- `GET /api/air-quality` - Current air quality data
-- `GET /api/tempo` - TEMPO satellite data
-- `GET /api/weather` - Weather data
-- `GET /api/forecast` - Air quality forecast
-- `GET /api/notifications` - Alerts and notifications
-
-## Environment Variables
-
-Create a `.env` file with the following variables:
 ```
 NASA_API_KEY=your_nasa_api_key
 OPENWEATHER_API_KEY=your_openweather_api_key
 PORT=5000
 NODE_ENV=development
 ```
+
+3) Server va klientni ishga tushirish
+
+Ikkita terminal oching:
+
+Terminal A (backend):
+
+```powershell
+npm start
+```
+
+Terminal B (frontend):
+
+```powershell
+cd client
+npm start
+```
+
+Standart portlar:
+- Frontend: http://localhost:3000
+- Backend API: http://localhost:5000
+
+## Tez ko'rinish: fayl tuzilishi
+
+Asosiy papka tuzilishi (muxtasar):
+
+```
+.
+├── server.js                 # Backend entry
+├── routes/                   # API marshrutlar
+├── services/                 # Biznes-loga
+├── client/                   # React ilova
+│   ├── public/
+│   └── src/
+│       ├── components/
+│       ├── pages/
+│       └── features/         # Redux slice'lar
+└── package.json
+```
+
+## Asosiy xususiyatlar
+
+- NASA TEMPO sateliti ma'lumotlarini olish va ko'rsatish
+- Havo sifati (AQ) monitoringi va vizual dashboard
+- Bashoratlar va ogohlantirishlar
+- Interaktiv xarita ko'rinishi
+- Ob-havo ma'lumotlari integratsiyasi
+
+## API misollari
+
+- `GET /api/air-quality` — joriy havo sifati
+- `GET /api/tempo` — TEMPO ma'lumotlari
+- `GET /api/weather` — ob-havo ma'lumotlari
+- `GET /api/forecast` — havo sifati bashorati
+- `GET /api/notifications` — ogohlantirishlar
+
+(Aniq marshrutlar va parametrlar `routes/` papkasidagi fayllarda mavjud.)
+
+## Ishlab chiqish va hissa qo'shish
+
+1. Fork → branch yarating (masalan, `feature/xyz`)
+2. O'zgartirishlar qiling, test qiling
+3. Pull request yuboring
+
+## Muammolar va aloqa
+
+Muammolarni GitHub Issues orqali bildiring yoki repo egasi bilan bog'laning.
+
+---
+
+README yangilandi: hujjat soddalashtirildi va ishlatish bo'yicha ko'rsatmalar qo'shildi.
